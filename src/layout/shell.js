@@ -102,6 +102,9 @@ function headerHtml(store) {
       <div class="hidden w-full max-w-64 md:block lg:max-w-sm xl:max-w-md" id="quick-search-desktop"></div>
       <div class="flex items-center gap-1 md:gap-2">
         ${iconButton('search', { action: 'open-search', label: 'جست‌وجو', className: 'md:hidden' })}
+        <a href="./shop/index.html" title="فروشگاه آنلاین آوینا" aria-label="فروشگاه آنلاین آوینا" class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-plum-200 bg-plum-50 px-2.5 text-xs font-semibold text-plum-800 transition hover:bg-plum-100 sm:px-3">
+          ${icon('bag', 'size-4')}<span class="hidden sm:inline">فروشگاه آنلاین</span>
+        </a>
         <span class="relative">
           ${iconButton('bell', { action: 'open-notifications', label: 'اعلان‌ها' })}
           <span data-bell-dot class="pointer-events-none absolute top-1.5 end-1.5 hidden size-2.5 rounded-full bg-blush-500 ring-2 ring-white"></span>

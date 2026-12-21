@@ -1,0 +1,56 @@
+/* Storefront-only flourishes layered on top of the shared design system. */
+
+html.shop-hide-bottom-nav #shop-bottom-nav {
+  display: none;
+}
+
+html.shop-hide-bottom-nav #shop-page + footer + div[class*='h-16'] {
+  display: none;
+}
+
+/* Soft radial glow used behind hero collages. */
+.shop-glow::before {
+  content: '';
+  position: absolute;
+  inset: auto -20% -40% -20%;
+  height: 70%;
+  background: radial-gradient(60% 60% at 50% 50%, rgb(214 92 122 / 0.35), transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* Brand marquee on the home page. */
+@keyframes shop-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
+.shop-marquee {
+  animation: shop-marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-marquee { animation: none; }
+}
+
+/* Range inputs (price filter) in the storefront palette. */
+.shop-range {
+  accent-color: var(--color-plum-700);
+}
+
+/* Keep the sticky add-to-cart bar above the iOS home indicator. */
+.shop-sticky-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* The shared page-entry animation ends with a transform fill, which would make
+   #shop-page a containing block for fixed mobile bars (cart, checkout, PDP).
+   The storefront fades in with opacity only so fixed bars stay viewport-bound. */
+@keyframes shop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#shop-page.animate-rise {
+  animation: shop-fade-in 0.26s ease-out;
+}
